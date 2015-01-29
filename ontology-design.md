@@ -49,7 +49,7 @@ Here we describe the axioms used to logically constrain the ontology (using Manc
     and ('has confidence level' min 0 'confidence level')
     and ('has confidence level' max 1 'confidence level')
     ```
-* CI statements are either supported by a single line of evidence, in which case they cannot have any relation `has evidence type concordance`, or by multiple lines of evidence, in which case they must have a one `has evidence type concordance` relation. 
+* CI statements are either supported by a single line of evidence, in which case they cannot have any relation `has evidence type concordance`, or by multiple lines of evidence, in which case they must have one `has evidence type concordance` relation. 
     * To capture this constraint, the following EquivalentClasses axiom to `confidence information statement` has been declared, using union of class expressions: 
     ```ruby
     (('has evidence concordance' only 'single evidence')
@@ -84,6 +84,32 @@ Here we describe the axioms used to logically constrain the ontology (using Manc
     ```ruby
     'confidence information statement'
     and ('has evidence concordance' only 'concordance of multiple evidence lines')
+    ```
+
+* To capture the fact that CI statements with an evidence concordance of type `strongly conflicting` cannot be associated to a `confidence level`, the following domain axiom on the object property `has confidence level` was defined: 
+    ```ruby
+    'confidence information statement'
+    and ('has evidence concordance' only (not ('strongly conflicting')))
+    ```
+    Note that this could also have been captured through an EquivalentClasses axiom to `owl#Nothing`, e.g.: 
+    ```ruby
+    'confidence information statement'
+    and ('has evidence concordance' only 'strongly conflicting') 
+    and ('has confidence level' only 'confidence level') 
+    ```
+
+    Additionally, the following EquivalentClasses axiom to `confidence from strongly conflicting evidence lines of same type` was defined: 
+    ```ruby
+    'confidence from conflicting evidence lines of same type'
+    and ('has evidence concordance' only 'strongly conflicting')
+    and ('has confidence level' exactly 0 'confidence level')
+    ```
+
+    And to `confidence from strongly conflicting evidence lines of multiple types`: 
+    ```ruby
+    'confidence from conflicting evidence lines of multiple types'
+    and ('has evidence concordance' only 'strongly conflicting')
+    and ('has confidence level' exactly 0 'confidence level')
     ```
 
 ### Term description
