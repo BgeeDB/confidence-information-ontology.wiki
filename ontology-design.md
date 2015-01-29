@@ -28,13 +28,26 @@ When an assertion is associated to several evidence lines, the related CI statem
 
 CI statements that are leaves of the ontology can then be associated to a `confidence level` term, except if they have a relation `has evidence concordance` to the term `strongly conflicting`: in that case, the supported assertion is believed to need further validation, as evidence lines yield different conclusions of similar confidence.
 
-### Object properties
+#### object properties
 Five object properties have been created as part of the CIO: 
 * `has confidence element` is the parent object property of all object properties used to link CI statements to CI elements. As there are three types of possible relations to CI elements, and as CI statements can only be linked to at most one of each type, CI statements have at most three relations of type `has confidence element`.
 * `has evidence concordance` is used to link CI statements to CI elements of type `evidence concordance`. All CI statements have such a relation.
 * `has evidence type concordance` is used to link CI statements to CI elements of type `evidence type concordance`. Only CI statements having a relation `has evidence concordance` to a CI element of type `concordance of multiple evidence lines` can have such a relation. 
 * `has confidence level` is used to link CI statements to CI elements of type `confidence level`. CI statements having a relation `has evidence concordance` to a CI element of type `strongly conflicting` cannot have such a relation.
 * `provides greater confidence than` can only be used between CI elements of type `confidence level`, to order these terms based on the level of confidence they provide. 
+
+### Ontology constraints
+Here we describe the axioms used to logically constrain the ontology (using Manchester syntax): 
+* To capture the fact that CI statements can have at most three relations of type `has confidence element`, that they must have exactly one relation of type `has evidence concordance`, at most one relation of type `has evidence type concordance`, and at most one relation of type `has confidence level`, the following axiom has been declared: 
+
+    ('has confidence element' min 1 'confidence information element')
+    and ('has confidence element' max 3 'confidence information element')
+    and ('has evidence concordance' exactly 1 'evidence concordance')
+    and ('has evidence type concordance' min 0 'evidence type concordance')
+    and ('has evidence type concordance' max 1 'evidence type concordance')
+    and ('has confidence level' min 0 'confidence level')
+    and ('has confidence level' max 1 'confidence level')
+    
 
 ### Term description
 TODO
