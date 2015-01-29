@@ -49,8 +49,8 @@ Here we describe the axioms used to logically constrain the ontology (using Manc
     and ('has confidence level' min 0 'confidence level')
     and ('has confidence level' max 1 'confidence level')
     ```
-* CI statements are either supported by a single line of evidence, in which case they cannot have any relation `has evidence type concordance`, or by multiple lines of evidence, in which case they must have a one `has evidence type concordance` relation. To capture this constraint, the following EquivalentClasses axiom to `confidence information statement` has been declared, using union of class expressions: 
- 
+* CI statements are either supported by a single line of evidence, in which case they cannot have any relation `has evidence type concordance`, or by multiple lines of evidence, in which case they must have a one `has evidence type concordance` relation. 
+    * To capture this constraint, the following EquivalentClasses axiom to `confidence information statement` has been declared, using union of class expressions: 
     ```ruby
     (('has evidence concordance' only 'single evidence')
     and ('has confidence element' min 1 'confidence information element')
@@ -66,15 +66,21 @@ Here we describe the axioms used to logically constrain the ontology (using Manc
     and ('has confidence level' min 0 'confidence level')
     and ('has confidence level' max 1 'confidence level'))
     ```
-
-    The fact that CI statements supported by a single line of evidence cannot have any 'has evidence type concordance' relation is redundantly captured by the following axioms: 
-    * an EquivalentClasses axiom to `confidence from single evidence`
+    * The fact that CI statements supported by a single line of evidence cannot have any 'has evidence type concordance' relation is redundantly captured by an EquivalentClasses axiom to `confidence from single evidence`
     ```ruby
     'confidence information statement'
     and ('has evidence concordance' only 'single evidence')
     and ('has evidence type concordance' exactly 0 'evidence type concordance')
     ```
-    * and a domain axiom on the object property `has evidence type concordance`: 
+    * The fact that CI statements supported by multiple lines of evidence must have one 'has evidence type concordance' relation, and that only those can have this relation type, is redundantly captured by the following axioms:
+
+    an EquivalentClasses axiom to `confidence from multiple evidence lines`
+    ```ruby
+    'confidence information statement'
+    and ('has evidence concordance' only 'concordance of multiple evidence lines')
+    and ('has evidence type concordance' exactly 1 'evidence type concordance')
+    ```
+    and a domain axiom on the object property `has evidence type concordance`: 
     ```ruby
     'confidence information statement'
     and ('has evidence concordance' only 'concordance of multiple evidence lines')
