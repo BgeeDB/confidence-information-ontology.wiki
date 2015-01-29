@@ -1,4 +1,4 @@
-## Confidence Information Ontology: ontology design
+## Confidence Information Ontology: design principles
 
 ### Ontology structure
 The CIO is made of two branches: 
@@ -17,4 +17,9 @@ CI statements are composed of at most three CI elements, one of each type. Not a
 * CI statements are related to the `evidence concordance` terms through the relation `has evidence concordance`.
 * CI statements are related to the `evidence type concordance` terms through the relation `has evidence type concordance`
 
+When an assertion is supported by a single evidence, the related CI statement has a relation `has evidence concordance` to the `evidence concordance` term `single evidence`. It can not be associated to any `evidence type concordance` term.
+
+When an assertion is associated to several evidence lines, the related CI statement has a relation `has evidence concordance` to one of the `evidence concordance` terms from the branch `concordance of multiple evidence lines`. It must then be associated to one `evidence type concordance` term.
+
+CI statements that are leaves of the ontology can then be associated to a `confidence level` term, except if they have a relation `has evidence concordance` to the term `strongly conflicting`: in that case, the supported assertion is believed to need further validation, as evidence lines yield different conclusions of similar confidence.
 
