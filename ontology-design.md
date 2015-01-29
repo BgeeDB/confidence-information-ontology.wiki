@@ -112,5 +112,12 @@ Here we describe the axioms used to logically constrain the ontology (using Manc
     and ('has confidence level' exactly 0 'confidence level')
     ```
 
+* Additionally, to constrain the targets and sources of the relations defined: 
+    * the object property `has confidence element` has a domain declared as being of the type `confidence information statement`, and a range declared as being of the type `confidence information element`.
+    * the object property `has evidence concordance` has a domain declared as being of the type `confidence information statement`, and a range declared as being of the type `evidence concordance`.
+    * the object property `has evidence type concordance` has a range declared as being of the type `evidence type concordance`; see previous section for its domain declaration.
+    * the object property `has confidence level` has a range declared as being of the type `confidence level`; see previous section for its domain declaration.
+    * the object property `provides greater confidence than` has a domain and a range declared as being of the types `confidence level`.
+
 ### Term description
 TODO
