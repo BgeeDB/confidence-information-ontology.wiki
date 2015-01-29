@@ -38,8 +38,9 @@ Five object properties have been created as part of the CIO:
 
 ### Ontology constraints
 Here we describe the axioms used to logically constrain the ontology (using Manchester syntax): 
-* To capture the fact that CI statements can have at most three relations of type `has confidence element`, that they must have exactly one relation of type `has evidence concordance`, at most one relation of type `has evidence type concordance`, and at most one relation of type `has confidence level`, the following axiom has been declared: 
+* To capture the fact that CI statements can have at most three relations of type `has confidence element`, that they must have exactly one relation of type `has evidence concordance`, at most one relation of type `has evidence type concordance`, and at most one relation of type `has confidence level`, the following EquivalentClasses axiom to `confidence information statement` has been declared: 
 
+    ```ruby
     ('has confidence element' min 1 'confidence information element')
     and ('has confidence element' max 3 'confidence information element')
     and ('has evidence concordance' exactly 1 'evidence concordance')
@@ -47,7 +48,24 @@ Here we describe the axioms used to logically constrain the ontology (using Manc
     and ('has evidence type concordance' max 1 'evidence type concordance')
     and ('has confidence level' min 0 'confidence level')
     and ('has confidence level' max 1 'confidence level')
+    ```
+* CI statements are either supported by a single line of evidence, in which case they cannot have any relation `has evidence type concordance`, or by multiple lines of evidence, in which case they must have a one `has evidence type concordance` relation. To capture this constraint, the following EquivalentClasses axiom to `confidence information statement` has been declared, using union of class expressions: 
+ 
+    ```ruby
+    (('has evidence concordance' only 'single evidence')
+    and ('has confidence element' min 1 'confidence information element')
+    and ('has confidence element' max 2 'confidence information element')
+    and ('has evidence type concordance' exactly 0 'evidence type concordance')
+    and ('has confidence level' min 0 'confidence level')
+    and ('has confidence level' max 1 'confidence level')) 
     
+    or (('has evidence concordance' only 'concordance of multiple evidence lines')
+    and ('has confidence element' min 2 'confidence information element')
+    and ('has confidence element' max 3 'confidence information element')
+    and ('has evidence type concordance' exactly 1 'evidence type concordance')
+    and ('has confidence level' min 0 'confidence level')
+    and ('has confidence level' max 1 'confidence level'))
+    ```
 
 ### Term description
 TODO
