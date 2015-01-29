@@ -35,9 +35,9 @@ CI statements that are leaves of the ontology can then be associated to a `confi
 #### object properties
 Five object properties have been created as part of the CIO: 
 * `has confidence element` is the parent object property of all object properties used to link CI statements to CI elements. As there are three types of possible relations to CI elements, and as CI statements can only be linked to at most one of each type, CI statements have at most three relations of type `has confidence element`.
-* `has evidence concordance` is used to link CI statements to CI elements of type `evidence concordance`. All CI statements have such a relation.
-* `has evidence type concordance` is used to link CI statements to CI elements of type `evidence type concordance`. Only CI statements having a relation `has evidence concordance` to a CI element of type `concordance of multiple evidence lines` can have such a relation. 
-* `has confidence level` is used to link CI statements to CI elements of type `confidence level`. CI statements having a relation `has evidence concordance` to a CI element of type `strongly conflicting` cannot have such a relation.
+* `has evidence concordance` is used to link CI statements to CI elements of type `evidence concordance`. All CI statements have such a relation. Sub-property of `has confidence element`.
+* `has evidence type concordance` is used to link CI statements to CI elements of type `evidence type concordance`. Only CI statements having a relation `has evidence concordance` to a CI element of type `concordance of multiple evidence lines` can have such a relation. Sub-property of `has confidence element`.
+* `has confidence level` is used to link CI statements to CI elements of type `confidence level`. CI statements having a relation `has evidence concordance` to a CI element of type `strongly conflicting` cannot have such a relation. Sub-property of `has confidence element`.
 * `provides greater confidence than` can only be used between CI elements of type `confidence level`, to order these terms based on the level of confidence they provide. 
 
 ### Ontology constraints
