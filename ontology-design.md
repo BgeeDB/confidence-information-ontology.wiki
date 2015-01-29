@@ -28,3 +28,5 @@ When an assertion is associated to several evidence lines, the related CI statem
 
 CI statements that are leaves of the ontology can then be associated to a `confidence level` term, except if they have a relation `has evidence concordance` to the term `strongly conflicting`: in that case, the supported assertion is believed to need further validation, as evidence lines yield different conclusions of similar confidence.
 
+### Term description
+TODO
