@@ -67,5 +67,18 @@ Here we describe the axioms used to logically constrain the ontology (using Manc
     and ('has confidence level' max 1 'confidence level'))
     ```
 
+    The fact that CI statements supported by a single line of evidence cannot have any 'has evidence type concordance' relation is redundantly captured by the following axioms: 
+    * an EquivalentClasses axiom to `confidence from single evidence`
+    ```ruby
+    'confidence information statement'
+    and ('has evidence concordance' only 'single evidence')
+    and ('has evidence type concordance' exactly 0 'evidence type concordance')
+    ```
+    * and a domain axiom on the object property `has evidence type concordance`: 
+    ```ruby
+    'confidence information statement'
+    and ('has evidence concordance' only 'concordance of multiple evidence lines')
+    ```
+
 ### Term description
 TODO
