@@ -5,6 +5,10 @@ The principles behind the design of the CIO are the following:
 * When several evidence lines are available relative to an assertion, it is desirable to provide a global summary assertion, taking all evidence into account.
 * In that case, it is possible to capture whether evidence lines were congruent or conflicting, and whether they were of a same experimental or computational type. Indeed, assertions supported by multiple evidence lines are more reliable than assertions supported by a single line of evidence; and different experimental or computational methods provide a stronger support for an assertion. 
 
+**Table of contents**
+* <a href='#ontology-structure'>Ontology structure</a>
+* <a href='#ontology-constraints'>Ontology constraints</a>
+
 ### Ontology structure
 The CIO is made of two branches: 
 * the `confidence information statement` branch, that contains the terms to be used by annotators. 
