@@ -17,9 +17,9 @@ The CI elements represent the basic components allowing to build CI statements. 
 * `evidence type concordance` terms, allowing to capture, when there are several evidence lines available related to a same assertion, whether there are of a same or different experimental or computational types.
 
 #### confidence information statements
-CI statements are composed of at most three CI elements, one of each type. Not all CI statements are associated to the three types. 
+CI statements are composed of at most three CI elements, one of each type. Not all CI statements are associated to the three types, but they are always associated to at least a CI element of type `evidence concordance`.
+* CI statements are related to the `evidence concordance` terms through the relation `has evidence concordance`. 
 * CI statements are related to the `confidence level` terms through the relation `has confidence level`.
-* CI statements are related to the `evidence concordance` terms through the relation `has evidence concordance`.
 * CI statements are related to the `evidence type concordance` terms through the relation `has evidence type concordance`
 
 When an assertion is supported by a single evidence, the related CI statement has a relation `has evidence concordance` to the `evidence concordance` term `single evidence`. It can not be associated to any `evidence type concordance` term.
@@ -27,6 +27,14 @@ When an assertion is supported by a single evidence, the related CI statement ha
 When an assertion is associated to several evidence lines, the related CI statement has a relation `has evidence concordance` to one of the `evidence concordance` terms from the branch `concordance of multiple evidence lines`. It must then be associated to one `evidence type concordance` term.
 
 CI statements that are leaves of the ontology can then be associated to a `confidence level` term, except if they have a relation `has evidence concordance` to the term `strongly conflicting`: in that case, the supported assertion is believed to need further validation, as evidence lines yield different conclusions of similar confidence.
+
+### Object properties
+Five object properties have been created as part of the CIO: 
+* `has confidence element` is the parent object property of all object properties used to link CI statements to CI elements. As there are three types of possible relations to CI elements, and as CI statements can only be linked to at most one of each type, CI statements have at most three relations of type `has confidence element`.
+* `has evidence concordance` is used to link CI statements to CI elements of type `evidence concordance`. All CI statements have such a relation.
+* `has evidence type concordance` is used to link CI statements to CI elements of type `evidence type concordance`. Only CI statements having a relation `has evidence concordance` to a CI element of type `concordance of multiple evidence lines` can have such a relation. 
+* `has confidence level` is used to link CI statements to CI elements of type `confidence level`. CI statements having a relation `has evidence concordance` to a CI element of type `strongly conflicting` cannot have such a relation.
+* `provides greater confidence than` can only be used between CI elements of type `confidence level`, to order these terms based on the level of confidence they provide. 
 
 ### Term description
 TODO
