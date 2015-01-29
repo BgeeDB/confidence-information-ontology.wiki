@@ -1,5 +1,10 @@
 ## Confidence Information Ontology: design principles
 
+The principles behind the design of the CIO are the following: 
+* In the same way that the GO guidelines recommend to provide annotations at the level of each individual evidence, a confidence level might also be assigned to each single evidence, using a basic rating system. 
+* When several evidence lines are available relative to an assertion, it is desirable to provide a global summary assertion, taking all evidence into account.
+* In that case, it is possible to capture whether evidence lines were congruent or conflicting, and whether they were of a same experimental of computational type. Indeed, assertions supported by multiple evidence lines are more reliable than assertions supported by a single line of evidence; and different experimental or computational methods provide a stronger support for an assertion. 
+
 ### Ontology structure
 The CIO is made of two branches: 
 * the `confidence information statement` branch, that contains the terms to be used by annotators. 
