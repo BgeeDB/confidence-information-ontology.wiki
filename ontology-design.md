@@ -3,7 +3,7 @@
 The principles behind the design of the CIO are the following: 
 * In the same way that the GO guidelines recommend to provide annotations at the level of each individual evidence, a confidence level might also be assigned to each single evidence, using a basic rating system. 
 * When several evidence lines are available relative to an assertion, it is desirable to provide a global summary assertion, taking all evidence into account.
-* In that case, it is possible to capture whether evidence lines were congruent or conflicting, and whether they were of a same experimental of computational type. Indeed, assertions supported by multiple evidence lines are more reliable than assertions supported by a single line of evidence; and different experimental or computational methods provide a stronger support for an assertion. 
+* In that case, it is possible to capture whether evidence lines were congruent or conflicting, and whether they were of a same experimental or computational type. Indeed, assertions supported by multiple evidence lines are more reliable than assertions supported by a single line of evidence; and different experimental or computational methods provide a stronger support for an assertion. 
 
 ### Ontology structure
 The CIO is made of two branches: 
@@ -22,9 +22,9 @@ CI statements are composed of at most three CI elements, one of each type. Not a
 * CI statements are related to the `confidence level` terms through the relation `has confidence level`.
 * CI statements are related to the `evidence type concordance` terms through the relation `has evidence type concordance`
 
-When an assertion is supported by a single evidence, the related CI statement has a relation `has evidence concordance` to the `evidence concordance` term `single evidence`. It can not be associated to any `evidence type concordance` term.
+When an assertion is supported by a single evidence, the related CI statement has a relation `has evidence concordance` to the `evidence concordance` term `single evidence`. It cannot be further associated to any `evidence type concordance` term.
 
-When an assertion is associated to several evidence lines, the related CI statement has a relation `has evidence concordance` to one of the `evidence concordance` terms from the branch `concordance of multiple evidence lines`. It must then be associated to one `evidence type concordance` term.
+When an assertion is associated to several evidence lines, the related CI statement has a relation `has evidence concordance` to a term of type `concordance of multiple evidence lines`. It must then be associated to one `evidence type concordance` term.
 
 CI statements that are leaves of the ontology can then be associated to a `confidence level` term, except if they have a relation `has evidence concordance` to the term `strongly conflicting`: in that case, the supported assertion is believed to need further validation, as evidence lines yield different conclusions of similar confidence.
 
@@ -72,15 +72,13 @@ Here we describe the axioms used to logically constrain the ontology (using Manc
     and ('has evidence concordance' only 'single evidence')
     and ('has evidence type concordance' exactly 0 'evidence type concordance')
     ```
-    * The fact that CI statements supported by multiple lines of evidence must have one 'has evidence type concordance' relation, and that only those can have this relation type, is redundantly captured by the following axioms:
-
-    an EquivalentClasses axiom to `confidence from multiple evidence lines`
+    * The fact that CI statements supported by multiple lines of evidence must have one `has evidence type concordance` relation is redundantly captured by an EquivalentClasses axiom to `confidence from multiple evidence lines`:
     ```ruby
     'confidence information statement'
     and ('has evidence concordance' only 'concordance of multiple evidence lines')
     and ('has evidence type concordance' exactly 1 'evidence type concordance')
     ```
-    and a domain axiom on the object property `has evidence type concordance`: 
+    * The fact that only CI statements supported by multiple lines of evidence can have a relation of type `has evidence type concordance` is redundantly captured by the domain axiom of this object property: 
     ```ruby
     'confidence information statement'
     and ('has evidence concordance' only 'concordance of multiple evidence lines')
@@ -113,6 +111,7 @@ Here we describe the axioms used to logically constrain the ontology (using Manc
     ```
 
 * Additionally, to constrain the targets and sources of the relations defined: 
+    * the class expressions defining relations between CI statements and CI elements all use the universal quantification `ObjectAllValuesFrom`.
     * the object property `has confidence element` has a domain declared as being of the type `confidence information statement`, and a range declared as being of the type `confidence information element`.
     * the object property `has evidence concordance` has a domain declared as being of the type `confidence information statement`, and a range declared as being of the type `evidence concordance`.
     * the object property `has evidence type concordance` has a range declared as being of the type `evidence type concordance`; see previous section for its domain declaration.
